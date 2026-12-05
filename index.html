@@ -940,5 +940,26 @@
 
     </script>
 
+  <script>
+async function loadMenu() {
+    const response = await fetch("menu.json");
+    const data = await response.json();
+
+    document.body.insertAdjacentHTML(
+        "beforeend",
+        "<h2>Меню из JSON</h2>"
+    );
+
+    data.dishes.forEach(function(dish) {
+        document.body.insertAdjacentHTML(
+            "beforeend",
+            `<p>${dish.name} — ${dish.price} ₸</p>`
+        );
+    });
+}
+
+loadMenu();
+  </script>
+
 </body>
 </html>
