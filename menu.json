@@ -1,0 +1,27 @@
+{
+  "restaurant": "Kausar",
+  "currency": "KZT",
+  "dishes": [
+    {
+      "id": 1,
+      "name": "Плов",
+      "price": 2500
+    },
+    {
+      "id": 2,
+      "name": "Горячее",
+      "price": 3500
+    },
+    {
+      "id": 3,
+      "name": "Чизкейк",
+      "price": 1800
+    },
+    { 
+      "id": 4,
+      "name": "Лагман",
+      "price": 3000
+    }
+  
+  ]
+}
