@@ -4,7 +4,6 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
     <title>Kausar — Ресторан</title>
 
     <style>
@@ -25,7 +24,7 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
-            background: #ffffff;
+            background: #fff;
         }
 
         .logo {
@@ -125,14 +124,6 @@
             margin-bottom: 15px;
         }
 
-        footer {
-            padding: 25px;
-            text-align: center;
-            background: #292820;
-            color: white;
-            margin-top: 40px;
-        }
-
         @media (min-width: 700px) {
             .menu-list {
                 display: grid;
@@ -177,7 +168,13 @@
             width: 100%;
         }
 
-        /* Кнопка корзины */
+        footer {
+            padding: 25px;
+            text-align: center;
+            background: #292820;
+            color: white;
+            margin-top: 40px;
+        }
 
         .cart-toggle {
             position: fixed;
@@ -193,8 +190,6 @@
             cursor: pointer;
             box-shadow: 0 4px 12px #00000030;
         }
-
-        /* Окно корзины */
 
         .cart-panel {
             position: fixed;
@@ -246,8 +241,6 @@
             background: #777;
         }
 
-        /* Количество в меню */
-
         .quantity-control {
             display: flex;
             align-items: center;
@@ -272,8 +265,6 @@
             font-weight: bold;
             min-width: 20px;
         }
-
-        /* Блюда внутри корзины */
 
         .cart-item {
             padding: 12px 0;
@@ -341,124 +332,26 @@
 
     <section class="hero" id="home">
         <h1>Добро пожаловать в Kausar</h1>
-
         <p>
             Вкусная еда, уютная атмосфера
             и приятные моменты.
         </p>
-
         <a href="#menu" class="button">
             Посмотреть меню
         </a>
     </section>
 
     <section class="menu" id="menu">
-
         <h2>Наше меню</h2>
 
-        <div class="menu-list">
-
-            <!-- Восточный плов -->
-
-            <div class="menu-card">
-
-                <img
-                    src="https://images.unsplash.com/photo-1547592180-85f173990554"
-                    alt="Плов"
-                    class="food-image"
-                >
-
-                <h3>🍚 Восточный плов</h3>
-
-                <p>Ароматный плов с мясом и специями.</p>
-
-                <div class="price">2 500 ₸</div>
-
-                <div class="quantity-control">
-
-                    <button type="button"
-                        onclick="changeQuantity('plov', -1)">−</button>
-
-                    <span id="qty-plov">0</span>
-
-                    <button type="button"
-                        onclick="changeQuantity('plov', 1)">+</button>
-
-                </div>
-
-            </div>
-
-            <!-- Горячее блюдо -->
-
-            <div class="menu-card">
-
-                <img
-                    src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd"
-                    alt="Горячее блюдо"
-                    class="food-image"
-                >
-
-                <h3>🍖 Горячее блюдо</h3>
-
-                <p>Вкусное блюдо из свежих продуктов.</p>
-
-                <div class="price">3 500 ₸</div>
-
-                <div class="quantity-control">
-
-                    <button type="button"
-                        onclick="changeQuantity('hot', -1)">−</button>
-
-                    <span id="qty-hot">0</span>
-
-                    <button type="button"
-                        onclick="changeQuantity('hot', 1)">+</button>
-
-                </div>
-
-            </div>
-
-            <!-- Чизкейк -->
-
-            <div class="menu-card">
-
-                <img
-                    src="https://images.unsplash.com/photo-1488477181946-6428a0291777"
-                    alt="Десерт"
-                    class="food-image"
-                >
-
-                <h3>🍰 Чизкейк</h3>
-
-                <p>Нежный десерт к вашему столу.</p>
-
-                <div class="price">1 800 ₸</div>
-
-                <div class="quantity-control">
-
-                    <button type="button"
-                        onclick="changeQuantity('cheesecake', -1)">−</button>
-
-                    <span id="qty-cheesecake">0</span>
-
-                    <button type="button"
-                        onclick="changeQuantity('cheesecake', 1)">+</button>
-
-                </div>
-
-            </div>
-
+        <div class="menu-list" id="menuList">
+            <p>Загружаем меню...</p>
         </div>
-
     </section>
-
-    <!-- Кнопка корзины: показывает общую стоимость -->
 
     <button class="cart-toggle" id="cartToggle" type="button">
         🛒 <span id="cartButtonTotal">0 ₸</span>
     </button>
-
-    <!-- Окно корзины -->
 
     <div class="cart-panel" id="cartPanel" style="display: none;">
 
@@ -498,10 +391,7 @@
 
     </div>
 
-    <!-- Бронирование столика -->
-
     <section class="booking" id="booking">
-
         <h2>Забронировать столик</h2>
 
         <div class="booking-form">
@@ -536,7 +426,6 @@
             </button>
 
         </div>
-
     </section>
 
     <footer id="contacts">
@@ -545,86 +434,81 @@
     </footer>
 
     <script>
+        // Оформление карточек
 
-        // Каталог блюд
-
-        const products = {
-            plov: {
-                name: "Восточный плов",
-                price: 2500
+        const dishDesign = {
+            "1": {
+                emoji: "🍚",
+                image: "https://images.unsplash.com/photo-1547592180-85f173990554",
+                description: "Ароматный плов с мясом и специями."
             },
-
-            hot: {
-                name: "Горячее блюдо",
-                price: 3500
+            "2": {
+                emoji: "🍖",
+                image: "https://images.unsplash.com/photo-1512621776951-a57141f2eefd",
+                description: "Вкусное блюдо из свежих продуктов."
             },
-
-            cheesecake: {
-                name: "Чизкейк",
-                price: 1800
+            "3": {
+                emoji: "🍰",
+                image: "https://images.unsplash.com/photo-1488477181946-6428a0291777",
+                description: "Нежный десерт к вашему столу."
+            },
+            "4": {
+                emoji: "🍜",
+                image: "",
+                description: "Ароматный лагман с мясом и овощами."
             }
         };
 
-        // Корзина хранит выбранные блюда
+        // Каталог и корзина
 
+        let products = {};
         let cart = [];
-
 
         // Изменение количества блюда
 
         function changeQuantity(id, change) {
-
             const productInfo = products[id];
+
+            if (!productInfo) return;
 
             let item = cart.find(function(product) {
                 return product.id === id;
             });
 
             if (item) {
-
                 item.quantity += change;
 
                 if (item.quantity <= 0) {
-
                     cart = cart.filter(function(product) {
                         return product.id !== id;
                     });
-
                 }
-
             } else if (change > 0) {
-
                 cart.push({
                     id: id,
                     name: productInfo.name,
                     price: productInfo.price,
                     quantity: 1
                 });
-
             }
 
             updateCart();
         }
 
-
-        // Обновление всей корзины и меню
+        // Обновление корзины
 
         function updateCart() {
-
             const cartItems = document.getElementById("cartItems");
             const cartTotal = document.getElementById("cartTotal");
-            const cartButtonTotal = document.getElementById("cartButtonTotal");
+            const cartButtonTotal =
+                document.getElementById("cartButtonTotal");
 
             cartItems.innerHTML = "";
 
             let total = 0;
 
-            // Создаём строки блюд в корзине
-
             cart.forEach(function(item) {
-
                 const subtotal = item.price * item.quantity;
-
                 total += subtotal;
 
                 const product = document.createElement("div");
@@ -640,87 +524,47 @@
                 const controls = document.createElement("div");
                 controls.className = "cart-item-controls";
 
-                // Кнопка минус
-
                 const minus = document.createElement("button");
-
                 minus.type = "button";
                 minus.textContent = "−";
-
                 minus.onclick = function() {
                     changeQuantity(item.id, -1);
                 };
 
-                // Количество
-
                 const quantity = document.createElement("span");
-
                 quantity.textContent = item.quantity;
 
-                // Кнопка плюс
-
                 const plus = document.createElement("button");
-
                 plus.type = "button";
                 plus.textContent = "+";
-
                 plus.onclick = function() {
                     changeQuantity(item.id, 1);
                 };
 
-                // Цена блюда
-
                 const price = document.createElement("div");
-
                 price.className = "cart-item-price";
-
                 price.textContent =
                     subtotal.toLocaleString("ru-RU") + " ₸";
 
-                // Собираем элементы
-
-                controls.appendChild(minus);
-                controls.appendChild(quantity);
-                controls.appendChild(plus);
-
-                bottom.appendChild(controls);
-                bottom.appendChild(price);
-
-                product.appendChild(name);
-                product.appendChild(bottom);
-
+                controls.append(minus, quantity, plus);
+                bottom.append(controls, price);
+                product.append(name, bottom);
                 cartItems.appendChild(product);
-
             });
 
-
-            // Если корзина пуста
-
             if (cart.length === 0) {
-
                 const empty = document.createElement("p");
-
                 empty.className = "cart-empty";
                 empty.textContent = "Корзина пока пуста";
-
                 cartItems.appendChild(empty);
-
             }
-
-
-            // Обновляем общую стоимость
 
             const formattedTotal = total.toLocaleString("ru-RU");
 
             cartTotal.textContent = formattedTotal;
-
             cartButtonTotal.textContent = formattedTotal + " ₸";
 
-
-            // Обновляем количество в карточках меню
-
             Object.keys(products).forEach(function(id) {
-
                 const item = cart.find(function(product) {
                     return product.id === id;
                 });
@@ -728,64 +572,141 @@
                 const quantityElement =
                     document.getElementById("qty-" + id);
 
-                quantityElement.textContent =
-                    item ? item.quantity : 0;
-
+                if (quantityElement) {
+                    quantityElement.textContent =
+                        item ? item.quantity : 0;
+                }
             });
-
         }
 
+        // Создание карточек из JSON
+
+        function renderMenu(dishes) {
+            const menuList = document.getElementById("menuList");
+
+            menuList.innerHTML = "";
+            products = {};
+
+            dishes.forEach(function(dish) {
+                const id = String(dish.id);
+
+                const design = dishDesign[id] || {
+                    emoji: "🍽️",
+                    image: "",
+                    description: "Вкусное блюдо нашего ресторана."
+                };
+
+                products[id] = {
+                    name: dish.name,
+                    price: Number(dish.price)
+                };
+
+                const card = document.createElement("div");
+                card.className = "menu-card";
+
+                if (design.image) {
+                    const image = document.createElement("img");
+                    image.src = design.image;
+                    image.alt = dish.name;
+                    image.className = "food-image";
+                    card.appendChild(image);
+                }
+
+                const title = document.createElement("h3");
+                title.textContent = design.emoji + " " + dish.name;
+
+                const description = document.createElement("p");
+                description.textContent = design.description;
+
+                const price = document.createElement("div");
+                price.className = "price";
+                price.textContent =
+                    Number(dish.price).toLocaleString("ru-RU") + " ₸";
+
+                const controls = document.createElement("div");
+                controls.className = "quantity-control";
+
+                const minus = document.createElement("button");
+                minus.type = "button";
+                minus.textContent = "−";
+                minus.addEventListener("click", function() {
+                    changeQuantity(id, -1);
+                });
+
+                const quantity = document.createElement("span");
+                quantity.id = "qty-" + id;
+                quantity.textContent = "0";
+
+                const plus = document.createElement("button");
+                plus.type = "button";
+                plus.textContent = "+";
+                plus.addEventListener("click", function() {
+                    changeQuantity(id, 1);
+                });
+
+                controls.append(minus, quantity, plus);
+                card.append(title, description, price, controls);
+                menuList.appendChild(card);
+            });
+        }
+
+        // Загрузка меню из JSON
+
+        async function loadMenu() {
+            const menuList = document.getElementById("menuList");
+
+            try {
+                const response = await fetch("menu.json");
+
+                if (!response.ok) {
+                    throw new Error("Не удалось загрузить menu.json");
+                }
+
+                const data = await response.json();
+
+                if (!Array.isArray(data.dishes)) {
+                    throw new Error("В menu.json отсутствует массив dishes");
+                }
+
+                renderMenu(data.dishes);
+                updateCart();
+
+            } catch (error) {
+                menuList.textContent =
+                    "Ошибка загрузки меню. Проверь menu.json.";
+
+                console.error(error);
+            }
+        }
 
         // Открытие корзины
 
         document.getElementById("cartToggle").onclick = function() {
-
             document.getElementById("cartPanel").style.display = "block";
-
         };
-
 
         // Закрытие корзины
 
         document.getElementById("closeCart").onclick = function() {
-
             document.getElementById("cartPanel").style.display = "none";
-
         };
 
-
-        // Выбор способа получения заказа
+        // Способ получения заказа
 
         document.getElementById("orderType").onchange = function() {
-
-            const orderType = this.value;
-
             const address =
                 document.getElementById("deliveryAddress");
 
-            if (orderType === "delivery") {
-
-                address.style.display = "block";
-
-            } else {
-
-                address.style.display = "none";
-
-            }
-
+            address.style.display =
+                this.value === "delivery" ? "block" : "none";
         };
-
 
         // Оформление заказа
 
         document.getElementById("checkoutButton").onclick = function() {
-
             if (cart.length === 0) {
-
                 alert("Сначала добавьте блюда в корзину!");
-
                 return;
-
             }
 
             const orderType =
@@ -795,11 +716,8 @@
                 document.getElementById("deliveryAddress").value;
 
             if (orderType === "delivery" && address.trim() === "") {
-
                 alert("Введите адрес доставки!");
-
                 return;
-
             }
 
             let message =
@@ -808,7 +726,6 @@
             let total = 0;
 
             cart.forEach(function(item) {
-
                 const subtotal = item.price * item.quantity;
 
                 message +=
@@ -818,7 +735,6 @@
                     " ₸\n";
 
                 total += subtotal;
-
             });
 
             message +=
@@ -827,17 +743,11 @@
                 " ₸\n";
 
             if (orderType === "pickup") {
-
                 message += "Способ получения: Самовывоз";
-
             } else {
-
                 message += "Способ получения: Доставка\n";
                 message += "Адрес: " + address;
-
             }
-
-            // ЗАМЕНИТЬ НА РЕАЛЬНЫЙ НОМЕР РЕСТОРАНА
 
             const restaurantPhone = "77001234567";
 
@@ -848,29 +758,23 @@
                 encodeURIComponent(message);
 
             window.location.href = whatsappURL;
-
         };
 
-
-        // Устанавливаем минимальную дату бронирования
+        // Минимальная дата бронирования
 
         const now = new Date();
 
         const year = now.getFullYear();
-
         const month = String(now.getMonth() + 1).padStart(2, "0");
-
         const day = String(now.getDate()).padStart(2, "0");
 
         const today = year + "-" + month + "-" + day;
 
         document.getElementById("bookingDate").min = today;
 
-
         // Бронирование столика
 
         document.getElementById("bookingButton").onclick = function() {
-
             const name =
                 document.getElementById("customerName").value;
 
@@ -886,29 +790,20 @@
             const guests =
                 document.getElementById("guests").value;
 
-
             if (
                 name.trim() === "" ||
                 phone.trim() === "" ||
                 date === "" ||
                 time === ""
             ) {
-
                 alert("Пожалуйста, заполните все поля!");
-
                 return;
-
             }
-
 
             if (phone.length < 10) {
-
                 alert("Введите корректный номер телефона!");
-
                 return;
-
             }
-
 
             let message =
                 "Здравствуйте! Хочу забронировать столик в Kausar.\n" +
@@ -917,9 +812,6 @@
                 "Дата: " + date + "\n" +
                 "Время: " + time + "\n" +
                 "Количество гостей: " + guests;
-
-
-            // ЗАМЕНИТЬ НА РЕАЛЬНЫЙ НОМЕР РЕСТОРАНА
 
             const restaurantPhone = "77001234567";
 
@@ -930,36 +822,13 @@
                 encodeURIComponent(message);
 
             window.location.href = whatsappURL;
-
         };
 
+        // Запускаем загрузку меню
 
-        // Первоначальное обновление интерфейса
-
-        updateCart();
+        loadMenu();
 
     </script>
-
-  <script>
-async function loadMenu() {
-    const response = await fetch("menu.json");
-    const data = await response.json();
-
-    document.body.insertAdjacentHTML(
-        "beforeend",
-        "<h2>Меню из JSON</h2>"
-    );
-
-    data.dishes.forEach(function(dish) {
-        document.body.insertAdjacentHTML(
-            "beforeend",
-            `<p>${dish.name} — ${dish.price} ₸</p>`
-        );
-    });
-}
-
-loadMenu();
-  </script>
 
 </body>
 </html>
