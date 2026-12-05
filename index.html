@@ -1,0 +1,944 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Kausar — Ресторан</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #faf8f3;
+            color: #292820;
+        }
+
+        header {
+            padding: 22px 6%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #ffffff;
+        }
+
+        .logo {
+            font-size: 27px;
+            font-weight: bold;
+            color: #80633d;
+        }
+
+        nav a {
+            color: #292820;
+            text-decoration: none;
+            margin-left: 15px;
+            font-size: 14px;
+        }
+
+        .hero {
+            padding: 100px 7%;
+            text-align: center;
+            background:
+                linear-gradient(
+                    rgba(250, 248, 243, 0.82),
+                    rgba(250, 248, 243, 0.82)
+                ),
+                url("https://images.unsplash.com/photo-1517248135467-4c7edcad34c4");
+            background-size: cover;
+            background-position: center;
+        }
+
+        .hero h1 {
+            font-size: 42px;
+            margin-bottom: 18px;
+        }
+
+        .hero p {
+            font-size: 17px;
+            color: #777;
+            margin-bottom: 28px;
+        }
+
+        .button {
+            display: inline-block;
+            padding: 14px 27px;
+            background: #80633d;
+            color: white;
+            text-decoration: none;
+            border-radius: 7px;
+            border: none;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        .menu {
+            padding: 40px 7%;
+            text-align: center;
+        }
+
+        .menu h2 {
+            font-size: 30px;
+            margin-bottom: 25px;
+        }
+
+        .menu-card {
+            background: white;
+            padding: 30px 25px;
+            margin: 15px 0;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px #00000010;
+            transition: 0.3s;
+        }
+
+        .menu-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px #00000018;
+        }
+
+        .menu-card h3 {
+            margin-bottom: 10px;
+        }
+
+        .menu-card p {
+            color: #777;
+        }
+
+        .food-image {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+            border-radius: 10px;
+            margin-bottom: 15px;
+        }
+
+        .price {
+            color: #80633d;
+            font-size: 20px;
+            font-weight: bold;
+            margin-top: 15px;
+            margin-bottom: 15px;
+        }
+
+        footer {
+            padding: 25px;
+            text-align: center;
+            background: #292820;
+            color: white;
+            margin-top: 40px;
+        }
+
+        @media (min-width: 700px) {
+            .menu-list {
+                display: grid;
+                grid-template-columns: repeat(3, 1fr);
+                gap: 20px;
+            }
+
+            .menu-card {
+                margin: 0;
+            }
+        }
+
+        .booking {
+            padding: 45px 7%;
+            text-align: center;
+        }
+
+        .booking h2 {
+            margin-bottom: 20px;
+        }
+
+        .booking-form {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px #00000010;
+            max-width: 450px;
+            margin: auto;
+        }
+
+        .booking-form input,
+        .booking-form select {
+            width: 100%;
+            padding: 14px;
+            margin-bottom: 15px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 16px;
+        }
+
+        .booking-form button {
+            width: 100%;
+        }
+
+        /* Кнопка корзины */
+
+        .cart-toggle {
+            position: fixed;
+            right: 20px;
+            bottom: 20px;
+            z-index: 1000;
+            background: #8b5e3c;
+            color: white;
+            border: none;
+            border-radius: 50px;
+            padding: 15px 20px;
+            font-size: 18px;
+            cursor: pointer;
+            box-shadow: 0 4px 12px #00000030;
+        }
+
+        /* Окно корзины */
+
+        .cart-panel {
+            position: fixed;
+            right: 20px;
+            bottom: 85px;
+            z-index: 999;
+            width: min(350px, calc(100% - 40px));
+            max-height: 75vh;
+            overflow-y: auto;
+            background: white;
+            padding: 22px;
+            border-radius: 15px;
+            box-shadow: 0 5px 25px #00000025;
+            text-align: left;
+        }
+
+        .cart-panel h2 {
+            margin-bottom: 18px;
+        }
+
+        .cart-panel h3 {
+            margin-top: 18px;
+            margin-bottom: 10px;
+        }
+
+        .cart-panel select,
+        .cart-panel input {
+            width: 100%;
+            padding: 12px;
+            margin: 10px 0;
+            border: 1px solid #ddd;
+            border-radius: 7px;
+            font-size: 15px;
+        }
+
+        .cart-panel button {
+            width: 100%;
+            padding: 12px;
+            margin-top: 10px;
+            border: none;
+            border-radius: 7px;
+            cursor: pointer;
+            background: #80633d;
+            color: white;
+            font-size: 15px;
+        }
+
+        .cart-panel #closeCart {
+            background: #777;
+        }
+
+        /* Количество в меню */
+
+        .quantity-control {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 18px;
+            margin-top: 15px;
+        }
+
+        .quantity-control button {
+            width: 38px;
+            height: 38px;
+            border: none;
+            border-radius: 8px;
+            background: #80633d;
+            color: white;
+            font-size: 22px;
+            cursor: pointer;
+        }
+
+        .quantity-control span {
+            font-size: 18px;
+            font-weight: bold;
+            min-width: 20px;
+        }
+
+        /* Блюда внутри корзины */
+
+        .cart-item {
+            padding: 12px 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        .cart-item-name {
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+
+        .cart-item-bottom {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .cart-item-controls {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .cart-item-controls button {
+            width: 32px;
+            height: 32px;
+            min-width: 32px;
+            padding: 0;
+            margin: 0;
+            border-radius: 7px;
+            font-size: 20px;
+        }
+
+        .cart-item-controls span {
+            min-width: 18px;
+            text-align: center;
+            font-weight: bold;
+        }
+
+        .cart-item-price {
+            font-weight: bold;
+            color: #80633d;
+            white-space: nowrap;
+        }
+
+        .cart-empty {
+            color: #777;
+            padding: 10px 0;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <div class="logo">KAUSAR</div>
+
+        <nav>
+            <a href="#home">Главная</a>
+            <a href="#menu">Меню</a>
+            <a href="#contacts">Контакты</a>
+        </nav>
+    </header>
+
+    <section class="hero" id="home">
+        <h1>Добро пожаловать в Kausar</h1>
+
+        <p>
+            Вкусная еда, уютная атмосфера
+            и приятные моменты.
+        </p>
+
+        <a href="#menu" class="button">
+            Посмотреть меню
+        </a>
+    </section>
+
+    <section class="menu" id="menu">
+
+        <h2>Наше меню</h2>
+
+        <div class="menu-list">
+
+            <!-- Восточный плов -->
+
+            <div class="menu-card">
+
+                <img
+                    src="https://images.unsplash.com/photo-1547592180-85f173990554"
+                    alt="Плов"
+                    class="food-image"
+                >
+
+                <h3>🍚 Восточный плов</h3>
+
+                <p>Ароматный плов с мясом и специями.</p>
+
+                <div class="price">2 500 ₸</div>
+
+                <div class="quantity-control">
+
+                    <button type="button"
+                        onclick="changeQuantity('plov', -1)">−</button>
+
+                    <span id="qty-plov">0</span>
+
+                    <button type="button"
+                        onclick="changeQuantity('plov', 1)">+</button>
+
+                </div>
+
+            </div>
+
+            <!-- Горячее блюдо -->
+
+            <div class="menu-card">
+
+                <img
+                    src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd"
+                    alt="Горячее блюдо"
+                    class="food-image"
+                >
+
+                <h3>🍖 Горячее блюдо</h3>
+
+                <p>Вкусное блюдо из свежих продуктов.</p>
+
+                <div class="price">3 500 ₸</div>
+
+                <div class="quantity-control">
+
+                    <button type="button"
+                        onclick="changeQuantity('hot', -1)">−</button>
+
+                    <span id="qty-hot">0</span>
+
+                    <button type="button"
+                        onclick="changeQuantity('hot', 1)">+</button>
+
+                </div>
+
+            </div>
+
+            <!-- Чизкейк -->
+
+            <div class="menu-card">
+
+                <img
+                    src="https://images.unsplash.com/photo-1488477181946-6428a0291777"
+                    alt="Десерт"
+                    class="food-image"
+                >
+
+                <h3>🍰 Чизкейк</h3>
+
+                <p>Нежный десерт к вашему столу.</p>
+
+                <div class="price">1 800 ₸</div>
+
+                <div class="quantity-control">
+
+                    <button type="button"
+                        onclick="changeQuantity('cheesecake', -1)">−</button>
+
+                    <span id="qty-cheesecake">0</span>
+
+                    <button type="button"
+                        onclick="changeQuantity('cheesecake', 1)">+</button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- Кнопка корзины: показывает общую стоимость -->
+
+    <button class="cart-toggle" id="cartToggle" type="button">
+        🛒 <span id="cartButtonTotal">0 ₸</span>
+    </button>
+
+    <!-- Окно корзины -->
+
+    <div class="cart-panel" id="cartPanel" style="display: none;">
+
+        <h2>🛒 Мой заказ</h2>
+
+        <div id="cartItems">
+            <p class="cart-empty">Корзина пока пуста</p>
+        </div>
+
+        <h3>
+            Итого: <span id="cartTotal">0</span> ₸
+        </h3>
+
+        <hr>
+
+        <h3>Способ получения заказа</h3>
+
+        <select id="orderType">
+            <option value="pickup">Самовывоз</option>
+            <option value="delivery">Доставка</option>
+        </select>
+
+        <input
+            type="text"
+            id="deliveryAddress"
+            placeholder="Введите адрес доставки"
+            style="display: none;"
+        >
+
+        <button type="button" id="checkoutButton">
+            Оформить заказ
+        </button>
+
+        <button type="button" id="closeCart">
+            Закрыть
+        </button>
+
+    </div>
+
+    <!-- Бронирование столика -->
+
+    <section class="booking" id="booking">
+
+        <h2>Забронировать столик</h2>
+
+        <div class="booking-form">
+
+            <input
+                type="text"
+                id="customerName"
+                placeholder="Ваше имя"
+            >
+
+            <input
+                type="tel"
+                id="customerPhone"
+                placeholder="Ваш номер телефона"
+            >
+
+            <input type="date" id="bookingDate" min="">
+
+            <input type="time" id="bookingTime">
+
+            <select id="guests">
+                <option value="1">1 гость</option>
+                <option value="2">2 гостя</option>
+                <option value="3">3 гостя</option>
+                <option value="4">4 гостя</option>
+                <option value="5">5 гостей</option>
+                <option value="6">6 гостей</option>
+            </select>
+
+            <button class="button" type="button" id="bookingButton">
+                Забронировать
+            </button>
+
+        </div>
+
+    </section>
+
+    <footer id="contacts">
+        <p>Kausar Restaurant</p>
+        <p>Будем рады видеть вас!</p>
+    </footer>
+
+    <script>
+
+        // Каталог блюд
+
+        const products = {
+            plov: {
+                name: "Восточный плов",
+                price: 2500
+            },
+
+            hot: {
+                name: "Горячее блюдо",
+                price: 3500
+            },
+
+            cheesecake: {
+                name: "Чизкейк",
+                price: 1800
+            }
+        };
+
+        // Корзина хранит выбранные блюда
+
+        let cart = [];
+
+
+        // Изменение количества блюда
+
+        function changeQuantity(id, change) {
+
+            const productInfo = products[id];
+
+            let item = cart.find(function(product) {
+                return product.id === id;
+            });
+
+            if (item) {
+
+                item.quantity += change;
+
+                if (item.quantity <= 0) {
+
+                    cart = cart.filter(function(product) {
+                        return product.id !== id;
+                    });
+
+                }
+
+            } else if (change > 0) {
+
+                cart.push({
+                    id: id,
+                    name: productInfo.name,
+                    price: productInfo.price,
+                    quantity: 1
+                });
+
+            }
+
+            updateCart();
+        }
+
+
+        // Обновление всей корзины и меню
+
+        function updateCart() {
+
+            const cartItems = document.getElementById("cartItems");
+            const cartTotal = document.getElementById("cartTotal");
+            const cartButtonTotal = document.getElementById("cartButtonTotal");
+
+            cartItems.innerHTML = "";
+
+            let total = 0;
+
+            // Создаём строки блюд в корзине
+
+            cart.forEach(function(item) {
+
+                const subtotal = item.price * item.quantity;
+
+                total += subtotal;
+
+                const product = document.createElement("div");
+                product.className = "cart-item";
+
+                const name = document.createElement("div");
+                name.className = "cart-item-name";
+                name.textContent = item.name;
+
+                const bottom = document.createElement("div");
+                bottom.className = "cart-item-bottom";
+
+                const controls = document.createElement("div");
+                controls.className = "cart-item-controls";
+
+                // Кнопка минус
+
+                const minus = document.createElement("button");
+
+                minus.type = "button";
+                minus.textContent = "−";
+
+                minus.onclick = function() {
+                    changeQuantity(item.id, -1);
+                };
+
+                // Количество
+
+                const quantity = document.createElement("span");
+
+                quantity.textContent = item.quantity;
+
+                // Кнопка плюс
+
+                const plus = document.createElement("button");
+
+                plus.type = "button";
+                plus.textContent = "+";
+
+                plus.onclick = function() {
+                    changeQuantity(item.id, 1);
+                };
+
+                // Цена блюда
+
+                const price = document.createElement("div");
+
+                price.className = "cart-item-price";
+
+                price.textContent =
+                    subtotal.toLocaleString("ru-RU") + " ₸";
+
+                // Собираем элементы
+
+                controls.appendChild(minus);
+                controls.appendChild(quantity);
+                controls.appendChild(plus);
+
+                bottom.appendChild(controls);
+                bottom.appendChild(price);
+
+                product.appendChild(name);
+                product.appendChild(bottom);
+
+                cartItems.appendChild(product);
+
+            });
+
+
+            // Если корзина пуста
+
+            if (cart.length === 0) {
+
+                const empty = document.createElement("p");
+
+                empty.className = "cart-empty";
+                empty.textContent = "Корзина пока пуста";
+
+                cartItems.appendChild(empty);
+
+            }
+
+
+            // Обновляем общую стоимость
+
+            const formattedTotal = total.toLocaleString("ru-RU");
+
+            cartTotal.textContent = formattedTotal;
+
+            cartButtonTotal.textContent = formattedTotal + " ₸";
+
+
+            // Обновляем количество в карточках меню
+
+            Object.keys(products).forEach(function(id) {
+
+                const item = cart.find(function(product) {
+                    return product.id === id;
+                });
+
+                const quantityElement =
+                    document.getElementById("qty-" + id);
+
+                quantityElement.textContent =
+                    item ? item.quantity : 0;
+
+            });
+
+        }
+
+
+        // Открытие корзины
+
+        document.getElementById("cartToggle").onclick = function() {
+
+            document.getElementById("cartPanel").style.display = "block";
+
+        };
+
+
+        // Закрытие корзины
+
+        document.getElementById("closeCart").onclick = function() {
+
+            document.getElementById("cartPanel").style.display = "none";
+
+        };
+
+
+        // Выбор способа получения заказа
+
+        document.getElementById("orderType").onchange = function() {
+
+            const orderType = this.value;
+
+            const address =
+                document.getElementById("deliveryAddress");
+
+            if (orderType === "delivery") {
+
+                address.style.display = "block";
+
+            } else {
+
+                address.style.display = "none";
+
+            }
+
+        };
+
+
+        // Оформление заказа
+
+        document.getElementById("checkoutButton").onclick = function() {
+
+            if (cart.length === 0) {
+
+                alert("Сначала добавьте блюда в корзину!");
+
+                return;
+
+            }
+
+            const orderType =
+                document.getElementById("orderType").value;
+
+            const address =
+                document.getElementById("deliveryAddress").value;
+
+            if (orderType === "delivery" && address.trim() === "") {
+
+                alert("Введите адрес доставки!");
+
+                return;
+
+            }
+
+            let message =
+                "Здравствуйте! Хочу оформить заказ в Kausar.\n\n";
+
+            let total = 0;
+
+            cart.forEach(function(item) {
+
+                const subtotal = item.price * item.quantity;
+
+                message +=
+                    item.name +
+                    " × " + item.quantity +
+                    " — " + subtotal.toLocaleString("ru-RU") +
+                    " ₸\n";
+
+                total += subtotal;
+
+            });
+
+            message +=
+                "\nИтого: " +
+                total.toLocaleString("ru-RU") +
+                " ₸\n";
+
+            if (orderType === "pickup") {
+
+                message += "Способ получения: Самовывоз";
+
+            } else {
+
+                message += "Способ получения: Доставка\n";
+                message += "Адрес: " + address;
+
+            }
+
+            // ЗАМЕНИТЬ НА РЕАЛЬНЫЙ НОМЕР РЕСТОРАНА
+
+            const restaurantPhone = "77001234567";
+
+            const whatsappURL =
+                "https://wa.me/" +
+                restaurantPhone +
+                "?text=" +
+                encodeURIComponent(message);
+
+            window.location.href = whatsappURL;
+
+        };
+
+
+        // Устанавливаем минимальную дату бронирования
+
+        const now = new Date();
+
+        const year = now.getFullYear();
+
+        const month = String(now.getMonth() + 1).padStart(2, "0");
+
+        const day = String(now.getDate()).padStart(2, "0");
+
+        const today = year + "-" + month + "-" + day;
+
+        document.getElementById("bookingDate").min = today;
+
+
+        // Бронирование столика
+
+        document.getElementById("bookingButton").onclick = function() {
+
+            const name =
+                document.getElementById("customerName").value;
+
+            const phone =
+                document.getElementById("customerPhone").value;
+
+            const date =
+                document.getElementById("bookingDate").value;
+
+            const time =
+                document.getElementById("bookingTime").value;
+
+            const guests =
+                document.getElementById("guests").value;
+
+
+            if (
+                name.trim() === "" ||
+                phone.trim() === "" ||
+                date === "" ||
+                time === ""
+            ) {
+
+                alert("Пожалуйста, заполните все поля!");
+
+                return;
+
+            }
+
+
+            if (phone.length < 10) {
+
+                alert("Введите корректный номер телефона!");
+
+                return;
+
+            }
+
+
+            let message =
+                "Здравствуйте! Хочу забронировать столик в Kausar.\n" +
+                "Имя: " + name + "\n" +
+                "Телефон: " + phone + "\n" +
+                "Дата: " + date + "\n" +
+                "Время: " + time + "\n" +
+                "Количество гостей: " + guests;
+
+
+            // ЗАМЕНИТЬ НА РЕАЛЬНЫЙ НОМЕР РЕСТОРАНА
+
+            const restaurantPhone = "77001234567";
+
+            const whatsappURL =
+                "https://wa.me/" +
+                restaurantPhone +
+                "?text=" +
+                encodeURIComponent(message);
+
+            window.location.href = whatsappURL;
+
+        };
+
+
+        // Первоначальное обновление интерфейса
+
+        updateCart();
+
+    </script>
+
+</body>
+</html>
