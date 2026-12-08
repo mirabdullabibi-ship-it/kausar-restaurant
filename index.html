@@ -1,834 +1,145 @@
-
 <!DOCTYPE html>
 <html lang="ru">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Kausar — Ресторан</title>
+    <meta name="description" content="Kausar — ресторан домашней кухни: плов, лагман, горячие блюда и десерты. Заказ на самовывоз и доставку, бронирование столика.">
+    <meta name="theme-color" content="#80633d">
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
 
-    <style>
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-        }
+    <!-- Hero — LCP-элемент: грузим заранее и сразу нужный размер -->
+    <link rel="preload" as="image" href="img/hero-1200.webp"
+          imagesrcset="img/hero-800.webp 800w, img/hero-1200.webp 1200w, img/hero-1800.webp 1800w"
+          imagesizes="100vw" fetchpriority="high">
 
-        body {
-            font-family: Arial, sans-serif;
-            background: #faf8f3;
-            color: #292820;
-        }
-
-        header {
-            padding: 22px 6%;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            background: #fff;
-        }
-
-        .logo {
-            font-size: 27px;
-            font-weight: bold;
-            color: #80633d;
-        }
-
-        nav a {
-            color: #292820;
-            text-decoration: none;
-            margin-left: 15px;
-            font-size: 14px;
-        }
-
-        .hero {
-            padding: 100px 7%;
-            text-align: center;
-            background:
-                linear-gradient(
-                    rgba(250, 248, 243, 0.82),
-                    rgba(250, 248, 243, 0.82)
-                ),
-                url("https://images.unsplash.com/photo-1517248135467-4c7edcad34c4");
-            background-size: cover;
-            background-position: center;
-        }
-
-        .hero h1 {
-            font-size: 42px;
-            margin-bottom: 18px;
-        }
-
-        .hero p {
-            font-size: 17px;
-            color: #777;
-            margin-bottom: 28px;
-        }
-
-        .button {
-            display: inline-block;
-            padding: 14px 27px;
-            background: #80633d;
-            color: white;
-            text-decoration: none;
-            border-radius: 7px;
-            border: none;
-            cursor: pointer;
-            font-size: 16px;
-        }
-
-        .menu {
-            padding: 40px 7%;
-            text-align: center;
-        }
-
-        .menu h2 {
-            font-size: 30px;
-            margin-bottom: 25px;
-        }
-
-        .menu-card {
-            background: white;
-            padding: 30px 25px;
-            margin: 15px 0;
-            border-radius: 15px;
-            box-shadow: 0 5px 20px #00000010;
-            transition: 0.3s;
-        }
-
-        .menu-card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 10px 25px #00000018;
-        }
-
-        .menu-card h3 {
-            margin-bottom: 10px;
-        }
-
-        .menu-card p {
-            color: #777;
-        }
-
-        .food-image {
-            width: 100%;
-            height: 180px;
-            object-fit: cover;
-            border-radius: 10px;
-            margin-bottom: 15px;
-        }
-
-        .price {
-            color: #80633d;
-            font-size: 20px;
-            font-weight: bold;
-            margin-top: 15px;
-            margin-bottom: 15px;
-        }
-
-        @media (min-width: 700px) {
-            .menu-list {
-                display: grid;
-                grid-template-columns: repeat(3, 1fr);
-                gap: 20px;
-            }
-
-            .menu-card {
-                margin: 0;
-            }
-        }
-
-        .booking {
-            padding: 45px 7%;
-            text-align: center;
-        }
-
-        .booking h2 {
-            margin-bottom: 20px;
-        }
-
-        .booking-form {
-            background: white;
-            padding: 25px;
-            border-radius: 15px;
-            box-shadow: 0 5px 20px #00000010;
-            max-width: 450px;
-            margin: auto;
-        }
-
-        .booking-form input,
-        .booking-form select {
-            width: 100%;
-            padding: 14px;
-            margin-bottom: 15px;
-            border: 1px solid #ddd;
-            border-radius: 8px;
-            font-size: 16px;
-        }
-
-        .booking-form button {
-            width: 100%;
-        }
-
-        footer {
-            padding: 25px;
-            text-align: center;
-            background: #292820;
-            color: white;
-            margin-top: 40px;
-        }
-
-        .cart-toggle {
-            position: fixed;
-            right: 20px;
-            bottom: 20px;
-            z-index: 1000;
-            background: #8b5e3c;
-            color: white;
-            border: none;
-            border-radius: 50px;
-            padding: 15px 20px;
-            font-size: 18px;
-            cursor: pointer;
-            box-shadow: 0 4px 12px #00000030;
-        }
-
-        .cart-panel {
-            position: fixed;
-            right: 20px;
-            bottom: 85px;
-            z-index: 999;
-            width: min(350px, calc(100% - 40px));
-            max-height: 75vh;
-            overflow-y: auto;
-            background: white;
-            padding: 22px;
-            border-radius: 15px;
-            box-shadow: 0 5px 25px #00000025;
-            text-align: left;
-        }
-
-        .cart-panel h2 {
-            margin-bottom: 18px;
-        }
-
-        .cart-panel h3 {
-            margin-top: 18px;
-            margin-bottom: 10px;
-        }
-
-        .cart-panel select,
-        .cart-panel input {
-            width: 100%;
-            padding: 12px;
-            margin: 10px 0;
-            border: 1px solid #ddd;
-            border-radius: 7px;
-            font-size: 15px;
-        }
-
-        .cart-panel button {
-            width: 100%;
-            padding: 12px;
-            margin-top: 10px;
-            border: none;
-            border-radius: 7px;
-            cursor: pointer;
-            background: #80633d;
-            color: white;
-            font-size: 15px;
-        }
-
-        .cart-panel #closeCart {
-            background: #777;
-        }
-
-        .quantity-control {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 18px;
-            margin-top: 15px;
-        }
-
-        .quantity-control button {
-            width: 38px;
-            height: 38px;
-            border: none;
-            border-radius: 8px;
-            background: #80633d;
-            color: white;
-            font-size: 22px;
-            cursor: pointer;
-        }
-
-        .quantity-control span {
-            font-size: 18px;
-            font-weight: bold;
-            min-width: 20px;
-        }
-
-        .cart-item {
-            padding: 12px 0;
-            border-bottom: 1px solid #eee;
-        }
-
-        .cart-item-name {
-            font-weight: bold;
-            margin-bottom: 8px;
-        }
-
-        .cart-item-bottom {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 8px;
-        }
-
-        .cart-item-controls {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
-
-        .cart-item-controls button {
-            width: 32px;
-            height: 32px;
-            min-width: 32px;
-            padding: 0;
-            margin: 0;
-            border-radius: 7px;
-            font-size: 20px;
-        }
-
-        .cart-item-controls span {
-            min-width: 18px;
-            text-align: center;
-            font-weight: bold;
-        }
-
-        .cart-item-price {
-            font-weight: bold;
-            color: #80633d;
-            white-space: nowrap;
-        }
-
-        .cart-empty {
-            color: #777;
-            padding: 10px 0;
-        }
-    </style>
+    <link rel="stylesheet" href="styles.css">
+    <script type="module" src="js/app.js"></script>
 </head>
 
 <body>
 
-    <header>
+    <header class="site-header">
         <div class="logo">KAUSAR</div>
 
-        <nav>
+        <nav class="nav" aria-label="Основная навигация">
             <a href="#home">Главная</a>
             <a href="#menu">Меню</a>
+            <a href="#booking">Бронь</a>
             <a href="#contacts">Контакты</a>
         </nav>
     </header>
 
-    <section class="hero" id="home">
-        <h1>Добро пожаловать в Kausar</h1>
-        <p>
-            Вкусная еда, уютная атмосфера
-            и приятные моменты.
-        </p>
-        <a href="#menu" class="button">
-            Посмотреть меню
-        </a>
-    </section>
+    <main>
 
-    <section class="menu" id="menu">
-        <h2>Наше меню</h2>
+        <section class="hero" id="home">
+            <img class="hero__bg"
+                 src="img/hero-1200.webp"
+                 srcset="img/hero-800.webp 800w, img/hero-1200.webp 1200w, img/hero-1800.webp 1800w"
+                 sizes="100vw"
+                 width="1800" height="1200"
+                 alt="" aria-hidden="true"
+                 fetchpriority="high" decoding="async">
 
-        <div class="menu-list" id="menuList">
-            <p>Загружаем меню...</p>
-        </div>
-    </section>
+            <h1>Добро пожаловать в Kausar</h1>
+            <p>Вкусная еда, уютная атмосфера и приятные моменты.</p>
+            <a href="#menu" class="button">Посмотреть меню</a>
+        </section>
 
-    <button class="cart-toggle" id="cartToggle" type="button">
+        <section class="menu" id="menu">
+            <h2>Наше меню</h2>
+
+            <div class="menu-list" id="menuList">
+                <p class="menu-status" role="status" aria-live="polite">Загружаем меню…</p>
+            </div>
+        </section>
+
+        <section class="booking" id="booking">
+            <h2>Забронировать столик</h2>
+
+            <form class="booking-form" id="bookingForm" novalidate>
+                <label class="field">
+                    <span class="visually-hidden">Ваше имя</span>
+                    <input type="text" id="customerName" name="name"
+                           placeholder="Ваше имя" autocomplete="name" maxlength="80">
+                </label>
+
+                <label class="field">
+                    <span class="visually-hidden">Ваш номер телефона</span>
+                    <input type="tel" id="customerPhone" name="phone"
+                           placeholder="Ваш номер телефона" autocomplete="tel"
+                           inputmode="tel" maxlength="20">
+                </label>
+
+                <label class="field">
+                    <span class="visually-hidden">Дата бронирования</span>
+                    <input type="date" id="bookingDate" name="date" min="">
+                </label>
+
+                <label class="field">
+                    <span class="visually-hidden">Время бронирования</span>
+                    <input type="time" id="bookingTime" name="time">
+                </label>
+
+                <label class="field">
+                    <span class="visually-hidden">Количество гостей</span>
+                    <select id="guests" name="guests">
+                        <option value="1">1 гость</option>
+                        <option value="2">2 гостя</option>
+                        <option value="3">3 гостя</option>
+                        <option value="4">4 гостя</option>
+                        <option value="5">5 гостей</option>
+                        <option value="6">6 гостей</option>
+                    </select>
+                </label>
+
+                <p class="form-status" id="bookingStatus" role="status" aria-live="polite"></p>
+
+                <button class="button" type="submit">Забронировать</button>
+            </form>
+        </section>
+
+    </main>
+
+    <button class="cart-toggle" id="cartToggle" type="button"
+            aria-expanded="false" aria-controls="cartPanel">
         🛒 <span id="cartButtonTotal">0 ₸</span>
+        <span class="visually-hidden">— открыть корзину</span>
     </button>
 
-    <div class="cart-panel" id="cartPanel" style="display: none;">
+    <div class="cart-panel" id="cartPanel" role="region" aria-label="Мой заказ" hidden>
 
         <h2>🛒 Мой заказ</h2>
 
-        <div id="cartItems">
-            <p class="cart-empty">Корзина пока пуста</p>
-        </div>
+        <div id="cartItems"></div>
 
-        <h3>
-            Итого: <span id="cartTotal">0</span> ₸
-        </h3>
+        <h3>Итого: <span id="cartTotal">0 ₸</span></h3>
 
         <hr>
 
         <h3>Способ получения заказа</h3>
 
-        <select id="orderType">
+        <select id="orderType" aria-label="Способ получения заказа">
             <option value="pickup">Самовывоз</option>
             <option value="delivery">Доставка</option>
         </select>
 
-        <input
-            type="text"
-            id="deliveryAddress"
-            placeholder="Введите адрес доставки"
-            style="display: none;"
-        >
+        <input type="text" id="deliveryAddress"
+               placeholder="Введите адрес доставки"
+               aria-label="Адрес доставки"
+               autocomplete="street-address" maxlength="200" hidden>
 
-        <button type="button" id="checkoutButton">
-            Оформить заказ
-        </button>
+        <p class="form-status" id="orderStatus" role="status" aria-live="polite"></p>
 
-        <button type="button" id="closeCart">
-            Закрыть
-        </button>
+        <button type="button" id="checkoutButton">Оформить заказ</button>
+        <button type="button" id="closeCart">Закрыть</button>
 
     </div>
-
-    <section class="booking" id="booking">
-        <h2>Забронировать столик</h2>
-
-        <div class="booking-form">
-
-            <input
-                type="text"
-                id="customerName"
-                placeholder="Ваше имя"
-            >
-
-            <input
-                type="tel"
-                id="customerPhone"
-                placeholder="Ваш номер телефона"
-            >
-
-            <input type="date" id="bookingDate" min="">
-
-            <input type="time" id="bookingTime">
-
-            <select id="guests">
-                <option value="1">1 гость</option>
-                <option value="2">2 гостя</option>
-                <option value="3">3 гостя</option>
-                <option value="4">4 гостя</option>
-                <option value="5">5 гостей</option>
-                <option value="6">6 гостей</option>
-            </select>
-
-            <button class="button" type="button" id="bookingButton">
-                Забронировать
-            </button>
-
-        </div>
-    </section>
 
     <footer id="contacts">
         <p>Kausar Restaurant</p>
         <p>Будем рады видеть вас!</p>
     </footer>
-
-    <script>
-        // Оформление карточек
-
-        const dishDesign = {
-            "1": {
-                emoji: "🍚",
-                image: "https://images.unsplash.com/photo-1547592180-85f173990554",
-                description: "Ароматный плов с мясом и специями."
-            },
-            "2": {
-                emoji: "🍖",
-                image: "https://images.unsplash.com/photo-1512621776951-a57141f2eefd",
-                description: "Вкусное блюдо из свежих продуктов."
-            },
-            "3": {
-                emoji: "🍰",
-                image: "https://images.unsplash.com/photo-1488477181946-6428a0291777",
-                description: "Нежный десерт к вашему столу."
-            },
-            "4": {
-                emoji: "🍜",
-                image: "",
-                description: "Ароматный лагман с мясом и овощами."
-            }
-        };
-
-        // Каталог и корзина
-
-        let products = {};
-        let cart = [];
-
-        // Изменение количества блюда
-
-        function changeQuantity(id, change) {
-            const productInfo = products[id];
-
-            if (!productInfo) return;
-
-            let item = cart.find(function(product) {
-                return product.id === id;
-            });
-
-            if (item) {
-                item.quantity += change;
-
-                if (item.quantity <= 0) {
-                    cart = cart.filter(function(product) {
-                        return product.id !== id;
-                    });
-                }
-            } else if (change > 0) {
-                cart.push({
-                    id: id,
-                    name: productInfo.name,
-                    price: productInfo.price,
-                    quantity: 1
-                });
-            }
-
-            updateCart();
-        }
-
-        // Обновление корзины
-
-        function updateCart() {
-            const cartItems = document.getElementById("cartItems");
-            const cartTotal = document.getElementById("cartTotal");
-            const cartButtonTotal =
-                document.getElementById("cartButtonTotal");
-
-            cartItems.innerHTML = "";
-
-            let total = 0;
-
-            cart.forEach(function(item) {
-                const subtotal = item.price * item.quantity;
-                total += subtotal;
-
-                const product = document.createElement("div");
-                product.className = "cart-item";
-
-                const name = document.createElement("div");
-                name.className = "cart-item-name";
-                name.textContent = item.name;
-
-                const bottom = document.createElement("div");
-                bottom.className = "cart-item-bottom";
-
-                const controls = document.createElement("div");
-                controls.className = "cart-item-controls";
-
-                const minus = document.createElement("button");
-                minus.type = "button";
-                minus.textContent = "−";
-                minus.onclick = function() {
-                    changeQuantity(item.id, -1);
-                };
-
-                const quantity = document.createElement("span");
-                quantity.textContent = item.quantity;
-
-                const plus = document.createElement("button");
-                plus.type = "button";
-                plus.textContent = "+";
-                plus.onclick = function() {
-                    changeQuantity(item.id, 1);
-                };
-
-                const price = document.createElement("div");
-                price.className = "cart-item-price";
-                price.textContent =
-                    subtotal.toLocaleString("ru-RU") + " ₸";
-
-                controls.append(minus, quantity, plus);
-                bottom.append(controls, price);
-                product.append(name, bottom);
-                cartItems.appendChild(product);
-            });
-
-            if (cart.length === 0) {
-                const empty = document.createElement("p");
-                empty.className = "cart-empty";
-                empty.textContent = "Корзина пока пуста";
-                cartItems.appendChild(empty);
-            }
-
-            const formattedTotal = total.toLocaleString("ru-RU");
-
-            cartTotal.textContent = formattedTotal;
-            cartButtonTotal.textContent = formattedTotal + " ₸";
-
-            Object.keys(products).forEach(function(id) {
-                const item = cart.find(function(product) {
-                    return product.id === id;
-                });
-
-                const quantityElement =
-                    document.getElementById("qty-" + id);
-
-                if (quantityElement) {
-                    quantityElement.textContent =
-                        item ? item.quantity : 0;
-                }
-            });
-        }
-
-        // Создание карточек из JSON
-
-        function renderMenu(dishes) {
-            const menuList = document.getElementById("menuList");
-
-            menuList.innerHTML = "";
-            products = {};
-
-            dishes.forEach(function(dish) {
-                const id = String(dish.id);
-
-                const design = dishDesign[id] || {
-                    emoji: "🍽️",
-                    image: "",
-                    description: "Вкусное блюдо нашего ресторана."
-                };
-
-                products[id] = {
-                    name: dish.name,
-                    price: Number(dish.price)
-                };
-
-                const card = document.createElement("div");
-                card.className = "menu-card";
-
-                if (design.image) {
-                    const image = document.createElement("img");
-                    image.src = design.image;
-                    image.alt = dish.name;
-                    image.className = "food-image";
-                    card.appendChild(image);
-                }
-
-                const title = document.createElement("h3");
-                title.textContent = design.emoji + " " + dish.name;
-
-                const description = document.createElement("p");
-                description.textContent = design.description;
-
-                const price = document.createElement("div");
-                price.className = "price";
-                price.textContent =
-                    Number(dish.price).toLocaleString("ru-RU") + " ₸";
-
-                const controls = document.createElement("div");
-                controls.className = "quantity-control";
-
-                const minus = document.createElement("button");
-                minus.type = "button";
-                minus.textContent = "−";
-                minus.addEventListener("click", function() {
-                    changeQuantity(id, -1);
-                });
-
-                const quantity = document.createElement("span");
-                quantity.id = "qty-" + id;
-                quantity.textContent = "0";
-
-                const plus = document.createElement("button");
-                plus.type = "button";
-                plus.textContent = "+";
-                plus.addEventListener("click", function() {
-                    changeQuantity(id, 1);
-                });
-
-                controls.append(minus, quantity, plus);
-                card.append(title, description, price, controls);
-                menuList.appendChild(card);
-            });
-        }
-
-        // Загрузка меню из JSON
-
-        async function loadMenu() {
-            const menuList = document.getElementById("menuList");
-
-            try {
-                const response = await fetch("menu.json");
-
-                if (!response.ok) {
-                    throw new Error("Не удалось загрузить menu.json");
-                }
-
-                const data = await response.json();
-
-                if (!Array.isArray(data.dishes)) {
-                    throw new Error("В menu.json отсутствует массив dishes");
-                }
-
-                renderMenu(data.dishes);
-                updateCart();
-
-            } catch (error) {
-                menuList.textContent =
-                    "Ошибка загрузки меню. Проверь menu.json.";
-
-                console.error(error);
-            }
-        }
-
-        // Открытие корзины
-
-        document.getElementById("cartToggle").onclick = function() {
-            document.getElementById("cartPanel").style.display = "block";
-        };
-
-        // Закрытие корзины
-
-        document.getElementById("closeCart").onclick = function() {
-            document.getElementById("cartPanel").style.display = "none";
-        };
-
-        // Способ получения заказа
-
-        document.getElementById("orderType").onchange = function() {
-            const address =
-                document.getElementById("deliveryAddress");
-
-            address.style.display =
-                this.value === "delivery" ? "block" : "none";
-        };
-
-        // Оформление заказа
-
-        document.getElementById("checkoutButton").onclick = function() {
-            if (cart.length === 0) {
-                alert("Сначала добавьте блюда в корзину!");
-                return;
-            }
-
-            const orderType =
-                document.getElementById("orderType").value;
-
-            const address =
-                document.getElementById("deliveryAddress").value;
-
-            if (orderType === "delivery" && address.trim() === "") {
-                alert("Введите адрес доставки!");
-                return;
-            }
-
-            let message =
-                "Здравствуйте! Хочу оформить заказ в Kausar.\n\n";
-
-            let total = 0;
-
-            cart.forEach(function(item) {
-                const subtotal = item.price * item.quantity;
-
-                message +=
-                    item.name +
-                    " × " + item.quantity +
-                    " — " + subtotal.toLocaleString("ru-RU") +
-                    " ₸\n";
-
-                total += subtotal;
-            });
-
-            message +=
-                "\nИтого: " +
-                total.toLocaleString("ru-RU") +
-                " ₸\n";
-
-            if (orderType === "pickup") {
-                message += "Способ получения: Самовывоз";
-            } else {
-                message += "Способ получения: Доставка\n";
-                message += "Адрес: " + address;
-            }
-
-            const restaurantPhone = "77001234567";
-
-            const whatsappURL =
-                "https://wa.me/" +
-                restaurantPhone +
-                "?text=" +
-                encodeURIComponent(message);
-
-            window.location.href = whatsappURL;
-        };
-
-        // Минимальная дата бронирования
-
-        const now = new Date();
-
-        const year = now.getFullYear();
-        const month = String(now.getMonth() + 1).padStart(2, "0");
-        const day = String(now.getDate()).padStart(2, "0");
-
-        const today = year + "-" + month + "-" + day;
-
-        document.getElementById("bookingDate").min = today;
-
-        // Бронирование столика
-
-        document.getElementById("bookingButton").onclick = function() {
-            const name =
-                document.getElementById("customerName").value;
-
-            const phone =
-                document.getElementById("customerPhone").value;
-
-            const date =
-                document.getElementById("bookingDate").value;
-
-            const time =
-                document.getElementById("bookingTime").value;
-
-            const guests =
-                document.getElementById("guests").value;
-
-            if (
-                name.trim() === "" ||
-                phone.trim() === "" ||
-                date === "" ||
-                time === ""
-            ) {
-                alert("Пожалуйста, заполните все поля!");
-                return;
-            }
-
-            if (phone.length < 10) {
-                alert("Введите корректный номер телефона!");
-                return;
-            }
-
-            let message =
-                "Здравствуйте! Хочу забронировать столик в Kausar.\n" +
-                "Имя: " + name + "\n" +
-                "Телефон: " + phone + "\n" +
-                "Дата: " + date + "\n" +
-                "Время: " + time + "\n" +
-                "Количество гостей: " + guests;
-
-            const restaurantPhone = "77001234567";
-
-            const whatsappURL =
-                "https://wa.me/" +
-                restaurantPhone +
-                "?text=" +
-                encodeURIComponent(message);
-
-            window.location.href = whatsappURL;
-        };
-
-        // Запускаем загрузку меню
-
-        loadMenu();
-
-    </script>
 
 </body>
 </html>

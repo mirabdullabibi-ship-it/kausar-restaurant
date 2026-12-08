@@ -1,27 +1,42 @@
 {
   "restaurant": "Kausar",
-  "currency": "KZT",
+  "currency": "₸",
   "dishes": [
     {
       "id": 1,
       "name": "Плов",
-      "price": 2500
+      "price": 2500,
+      "emoji": "🍚",
+      "description": "Ароматный плов с мясом и специями.",
+      "image": "img/plov-800.webp",
+      "imageSrcset": "img/plov-400.webp 400w, img/plov-800.webp 800w"
     },
     {
       "id": 2,
       "name": "Горячее",
-      "price": 3500
+      "price": 3500,
+      "emoji": "🍖",
+      "description": "Вкусное блюдо из свежих продуктов.",
+      "image": "img/hot-800.webp",
+      "imageSrcset": "img/hot-400.webp 400w, img/hot-800.webp 800w"
     },
     {
       "id": 3,
       "name": "Чизкейк",
-      "price": 1800
+      "price": 1800,
+      "emoji": "🍰",
+      "description": "Нежный десерт к вашему столу.",
+      "image": "img/cheesecake-800.webp",
+      "imageSrcset": "img/cheesecake-400.webp 400w, img/cheesecake-800.webp 800w"
     },
-    { 
+    {
       "id": 4,
       "name": "Лагман",
-      "price": 3000
+      "price": 3000,
+      "emoji": "🍜",
+      "description": "Ароматный лагман с мясом и овощами.",
+      "image": "img/lagman-800.webp",
+      "imageSrcset": "img/lagman-400.webp 400w, img/lagman-800.webp 800w"
     }
-  
   ]
 }
